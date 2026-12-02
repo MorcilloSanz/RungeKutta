@@ -2,29 +2,11 @@
 # rungekutta: static library
 # ---------------------------------------------------------------------------
 
-# The templates are defined in rungekutta.cpp (not in the header), so they must
-# be explicitly instantiated. A translation unit that includes rungekutta.cpp
-# and instantiates the common numeric types is generated in the build tree.
-file(GENERATE
-    OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/rungekutta_instantiations.cpp"
-    CONTENT
-"#include \"${CMAKE_CURRENT_SOURCE_DIR}/rungekutta.cpp\"
-
-namespace rk
-{
-template class RungeKutta<float>;
-template class RungeKutta<double>;
-template class RungeKutta<long double>;
-
-template class RungeKuttaSystem<float>;
-template class RungeKuttaSystem<double>;
-template class RungeKuttaSystem<long double>;
-}
-"
-)
-
+# The templates are defined in rungekutta.cpp (not in the header) and are
+# explicitly instantiated at the end of that file for float, double and
+# long double, so the file is compiled directly as part of the library.
 add_library(rungekutta STATIC
-    "${CMAKE_CURRENT_BINARY_DIR}/rungekutta_instantiations.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/rungekutta.cpp"
 )
 add_library(rungekutta::rungekutta ALIAS rungekutta)
 

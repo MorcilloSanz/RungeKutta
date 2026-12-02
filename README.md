@@ -1,50 +1,29 @@
-# RungeKutta
+<h1 align="center">RungeKutta</h1>
 
-C++ implementation of the classical fourth-order Runge-Kutta method (RK4) for solving:
+<p align="center">
+  A small C++ library implementing the classical fourth-order Runge-Kutta method (RK4)
+  for scalar ODEs and systems of ODEs.
+</p>
 
-- **Scalar ODEs:** `dy/dt = f(t, y)` → class `rk::RungeKutta<T>`
-- **Systems of ODEs:** `dr/dt = F(t, r)` → class `rk::RungeKuttaSystem<T>`
+<p align="center">
+  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-17-blue.svg">
+  <img alt="CMake" src="https://img.shields.io/badge/build-CMake-064F8C.svg">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg">
+</p>
 
-Both classes are templates over the numeric type `T` (`float`, `double`, `long double`) and advance the solution by one step of size `h` through `step()`.
+## Overview
 
-## The method
+| Problem | Equation | Class |
+|---|---|---|
+| Scalar ODE | `dy/dt = f(t, y)` | `rk::RungeKutta<T>` |
+| System of ODEs | `dr/dt = F(t, r)` | `rk::RungeKuttaSystem<T>` |
 
-For `dy/dt = f(t, y)` with step size `h`:
-
-```
-k1 = f(t,       y)
-k2 = f(t + h/2, y + h·k1/2)
-k3 = f(t + h/2, y + h·k2/2)
-k4 = f(t + h,   y + h·k3)
-
-y(t + h) ≈ y + h·(k1 + 2·k2 + 2·k3 + k4) / 6
-```
-
-For systems, each function receives the time and the whole state vector, and the four stages are computed for all components using the same intermediate state vector.
-
-## Project structure
-
-```
-.
-├── CMakeLists.txt            # Top-level project
-├── rungekutta/               # Library
-│   ├── CMakeLists.txt
-│   ├── rungekutta.h
-│   └── rungekutta.cpp
-└── tests/
-    ├── scalar/               # dy/dt = α·sin(t)·y
-    │   ├── CMakeLists.txt
-    │   └── main.cpp
-    └── lorenz/               # Lorenz attractor
-        ├── CMakeLists.txt
-        └── main.cpp
-```
-
-Each test has its own `CMakeLists.txt` that links against the `rungekutta` library.
+Both classes are templated over the numeric type `T` (`float`, `double` or `long double`)
+and advance the solution by one step of size `h` through `step()`.
 
 ## Building
 
-Requirements: CMake ≥ 3.14 and a C++14 compiler.
+Requirements: CMake ≥ 3.14 and a C++17 compiler.
 
 ```bash
 cmake -S . -B build
@@ -78,8 +57,6 @@ target_link_libraries(my_app PRIVATE rungekutta)
 #include <rungekutta/rungekutta.h>
 ```
 
-> **Note:** the library is built with explicit template instantiations for `float`, `double` and `long double`, because the template definitions live in `rungekutta.cpp`. Also, linking `rungekutta` force-includes a header with `using namespace rk;` so the test sources compile unchanged. In your own code you can simply use the `rk::` prefix.
-
 ## Usage
 
 ### Scalar ODE
@@ -90,15 +67,19 @@ target_link_libraries(my_app PRIVATE rungekutta)
 #include <iostream>
 
 int main() {
-    const double alpha = 0.1;
+
+    // Initial conditions   y(0) = 0.1
+    double y = 0.1; 
+
+    // Function f(t, y)
     rk::RungeKutta<double>::Function f = [&](double t, double y) {
-        return alpha * std::sin(t) * y;
+        return std::sin(t) * y;
     };
 
+    // Runge-Kutta 4
     const double h = 0.001;
     rk::RungeKutta<double> solver(f, h);
 
-    double y = 0.1; // y(0) = 0.1
     for (double t = 0.0; t < 10.0; t += h) {
         y = solver.step(t, y);
         std::cout << y << '\n';
@@ -111,16 +92,25 @@ int main() {
 ```cpp
 using Function = rk::RungeKuttaSystem<double>::Function;
 
+// Initial conditions  r(0) = (1, 1, 1)
+std::vector<double> r = {1.0, 1.0, 1.0}; 
+
+// Function F(t, r)
+const double sigma = 10.0;
+const double rho = 28.0;
+const double beta = 8/3;
+
 std::vector<Function> F = {
-    [](double t, const std::vector<double>& r) { return 10.0 * (r[1] - r[0]); },
-    [](double t, const std::vector<double>& r) { return r[0] * (28.0 - r[2]) - r[1]; },
-    [](double t, const std::vector<double>& r) { return r[0] * r[1] - (8.0 / 3.0) * r[2]; }
+    [](double t, const std::vector<double>& r) { return sigma * (r[1] - r[0]); },
+    [](double t, const std::vector<double>& r) { return r[0] * (rho - r[2]) - r[1]; },
+    [](double t, const std::vector<double>& r) { return r[0] * r[1] - beta * r[2]; }
 };
 
-rk::RungeKuttaSystem<double> solver(F, 0.001);
+// Runge-Kutta 4
+const double h = 0.001;
+rk::RungeKuttaSystem<double> solver(F, h);
 
-std::vector<double> r = {1.0, 1.0, 1.0};
-for (double t = 0.0; t < 50.0; t += 0.001)
+for (double t = 0.0; t < 50.0; t += h)
     r = solver.step(t, r);
 ```
 
@@ -141,10 +131,6 @@ ax = plt.figure().add_subplot(projection="3d")
 ax.plot(d.x, d.y, d.z, lw=0.3)
 plt.show()
 ```
-
-## Notes
-
-- RK4 has a global error of order O(h⁴).
 
 ## Author
 
