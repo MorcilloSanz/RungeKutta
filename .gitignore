@@ -1,3 +1,4 @@
 /.vscode
 /build
 /src/test/lorenz/lorenz.csv
+/src/test/scalar/scalar.csv

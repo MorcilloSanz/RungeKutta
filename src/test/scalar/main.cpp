@@ -8,10 +8,9 @@ int main() {
     // Initial conditions
     double y = 0.1; // t=0 -> y=0.1
 
-    // f(t, y) = alpha * sin(t) * y
-    const double alpha = 0.1;
+    // f(t, y) = sin(t) * y
     rk::RungeKutta<double>::Function f = [&](double t, double y) {
-        return alpha * sin(t) * y;
+        return sin(t) * y;
     };
 
     // Runge-Kutta 

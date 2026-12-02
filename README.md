@@ -11,6 +11,10 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg">
 </p>
 
+<p align="center">
+  <img src="img/lorenz.png" alt="Lorenz attractor computed with RungeKutta" width="500">
+</p>
+
 ## Overview
 
 | Problem | Equation | Class |
@@ -69,7 +73,7 @@ target_link_libraries(my_app PRIVATE rungekutta)
 int main() {
 
     // Initial conditions   y(0) = 0.1
-    double y = 0.1; 
+    double y = 0.1;
 
     // Function f(t, y)
     rk::RungeKutta<double>::Function f = [&](double t, double y) {
@@ -93,12 +97,12 @@ int main() {
 using Function = rk::RungeKuttaSystem<double>::Function;
 
 // Initial conditions  r(0) = (1, 1, 1)
-std::vector<double> r = {1.0, 1.0, 1.0}; 
+std::vector<double> r = {1.0, 1.0, 1.0};
 
 // Function F(t, r)
 const double sigma = 10.0;
 const double rho = 28.0;
-const double beta = 8/3;
+const double beta = 8.0 / 3.0;
 
 std::vector<Function> F = {
     [](double t, const std::vector<double>& r) { return sigma * (r[1] - r[0]); },
@@ -114,42 +118,42 @@ for (double t = 0.0; t < 50.0; t += h)
     r = solver.step(t, r);
 ```
 
-## Test Lorenz attractor: plotting
+## Plotting the test results
 
-The `plot_lorenz.py` script runs the compiled `test_lorenz` executable, saves its output to `lorenz.csv`, and displays the trajectory of the Lorenz system as a 3D plot.
+Each test executable has a companion Python script that runs it, saves its standard
+output to a CSV file, and plots the result.
+
+| Test | Script | Executable | Output | Plot |
+|---|---|---|---|---|
+| Scalar ODE | `plot_scalar.py` | `build/test/scalar/test_scalar` | `scalar.csv` | Numerical vs. analytical solution `y(t) = 0.1 · exp(1 − cos t)`, plus the absolute error |
+| Lorenz system | `plot_lorenz.py` | `build/test/lorenz/test_lorenz` | `lorenz.csv` | 3D trajectory of the Lorenz attractor |
 
 ### Prerequisites
 
 - Python 3.8 or later
-- A C++ toolchain and [CMake](https://cmake.org/)
+- The project built with CMake (see [Building](#building)). The scripts expect the
+  executables at the paths listed above.
 - Python dependencies:
 
 ```bash
-pip install pandas matplotlib
+pip install numpy pandas matplotlib
 ```
 
-### 1. Build the project
+### Running
 
-> **Important:** the project must be compiled with CMake first. The script expects the executable at `build/test/lorenz/test_lorenz`.
-
-From the project root:
+From the directory containing the scripts:
 
 ```bash
-cmake -S . -B build
-cmake --build build
-```
-
-### 2. Run the script
-
-```bash
+python plot_scalar.py
 python plot_lorenz.py
 ```
 
-The script will:
+Each script will:
 
-1. Run `test_lorenz` and write its output to `lorenz.csv` (overwritten on every run).
-2. Load the data with the columns `t`, `x`, `y`, `z`.
-3. Open an interactive 3D plot of the trajectory.
+1. Run the corresponding test executable and write its output to a CSV file
+   (overwritten on every run).
+2. Load the data with pandas.
+3. Open an interactive Matplotlib window with the plot.
 
 ## Author
 
