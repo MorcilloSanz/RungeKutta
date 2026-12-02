@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="img/lorenz.png" alt="Lorenz attractor computed with RungeKutta" width="500">
+  <img src="img/lorenz.png" alt="Lorenz attractor computed with RungeKutta" width="469">
 </p>
 
 ## About
@@ -97,6 +97,15 @@ target_link_libraries(my_app PRIVATE rungekutta)
 ```
 
 ## Usage
+
+Using RungeKutta takes three steps, regardless of the kind of problem you are solving:
+
+1. **Define the equation.** Write the right-hand side as a function: `f(t, y)` for a scalar ODE, or a vector of functions `F(t, r)` for a system of ODEs.
+2. **Create the solver.** Construct `rk::RungeKutta<T>` or `rk::RungeKuttaSystem<T>` with your function(s) and a step size `h`. Smaller steps give more accuracy at a higher computational cost.
+3. **Advance the solution.** Call `step(t, y)` inside a loop, passing the current time and state. It returns the state at `t + h`.
+
+The following examples show both cases. The complete programs are available in the `test/`
+directory.
 
 ### Scalar ODE
 
