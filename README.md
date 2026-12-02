@@ -114,23 +114,42 @@ for (double t = 0.0; t < 50.0; t += h)
     r = solver.step(t, r);
 ```
 
-## Plotting the Lorenz attractor
+## Test Lorenz attractor: plotting
 
-`test_lorenz` prints one `t,x,y,z` line per step (CSV):
+The `plot_lorenz.py` script runs the compiled `test_lorenz` executable, saves its output to `lorenz.csv`, and displays the trajectory of the Lorenz system as a 3D plot.
+
+### Prerequisites
+
+- Python 3.8 or later
+- A C++ toolchain and [CMake](https://cmake.org/)
+- Python dependencies:
 
 ```bash
-./build/tests/lorenz/test_lorenz > lorenz.csv
+pip install pandas matplotlib
 ```
 
-```python
-import pandas as pd
-import matplotlib.pyplot as plt
+### 1. Build the project
 
-d = pd.read_csv("lorenz.csv", names=["t", "x", "y", "z"])
-ax = plt.figure().add_subplot(projection="3d")
-ax.plot(d.x, d.y, d.z, lw=0.3)
-plt.show()
+> **Important:** the project must be compiled with CMake first. The script expects the executable at `build/test/lorenz/test_lorenz`.
+
+From the project root:
+
+```bash
+cmake -S . -B build
+cmake --build build
 ```
+
+### 2. Run the script
+
+```bash
+python plot_lorenz.py
+```
+
+The script will:
+
+1. Run `test_lorenz` and write its output to `lorenz.csv` (overwritten on every run).
+2. Load the data with the columns `t`, `x`, `y`, `z`.
+3. Open an interactive 3D plot of the trajectory.
 
 ## Author
 

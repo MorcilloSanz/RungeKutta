@@ -1,2 +1,3 @@
 /.vscode
 /build
+/src/test/lorenz/lorenz.csv
