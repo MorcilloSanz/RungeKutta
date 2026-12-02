@@ -41,6 +41,8 @@ makes it accurate, simple and a good default choice for non-stiff problems.
 The library is deliberately small: you provide the right-hand side of your equation as a
 function, choose a step size `h`, and call `step()` in a loop.
 
+> **Note:** AI has been used for documentation purposes only.
+
 ### Features
 
 - **Scalar ODEs** `dy/dt = f(t, y)` through `rk::RungeKutta<T>`.
