@@ -2,7 +2,8 @@
 
 <p align="center">
   A small C++ library implementing the classical fourth-order Runge-Kutta method (RK4)
-  for scalar ODEs and systems of ODEs.
+  for scalar ODEs and systems of ODEs. Provide your equation as a function, choose a
+  step size, and advance the solution with a single call to <code>step()</code>.
 </p>
 
 <p align="center">
@@ -12,8 +13,42 @@
 </p>
 
 <p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#building">Building</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#plotting-the-test-results">Plotting</a> ·
+  <a href="#license">License</a>
+</p>
+
+<p align="center">
   <img src="img/lorenz.png" alt="Lorenz attractor computed with RungeKutta" width="500">
 </p>
+
+## About
+
+Many problems in physics, engineering and biology are described by ordinary differential
+equations (ODEs) that have no closed-form solution. **RungeKutta** solves them numerically
+with the classical RK4 scheme, which advances the solution one step at a time using a
+weighted average of four slope evaluations:
+
+```
+y(t + h) = y(t) + (h / 6) · (k₁ + 2k₂ + 2k₃ + k₄)
+```
+
+RK4 has a local truncation error of order O(h⁵) and a global error of order O(h⁴), which
+makes it accurate, simple and a good default choice for non-stiff problems.
+
+The library is deliberately small: you provide the right-hand side of your equation as a
+function, choose a step size `h`, and call `step()` in a loop.
+
+### Features
+
+- **Scalar ODEs** `dy/dt = f(t, y)` through `rk::RungeKutta<T>`.
+- **Systems of ODEs** `dr/dt = F(t, r)` through `rk::RungeKuttaSystem<T>`, such as the Lorenz system.
+- **Templated numeric type**: works with `float`, `double` and `long double`.
+- **Minimal API**: define your function, construct the solver and call `step()`.
+- **Easy integration**: build with CMake and link the `rungekutta` target from your own project.
+- **Verified examples**: the scalar test is compared against its analytical solution, and the Lorenz test reproduces the classic strange attractor, both with ready-to-use plotting scripts.
 
 ## Overview
 
