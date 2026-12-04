@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="img/lorenz.png" alt="Lorenz attractor computed with RungeKutta" width="469">
+  <img src="img/pendulum.png" width="912">
 </p>
 
 ## About
