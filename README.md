@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="img/pendulum.png" width="912">
+  <img src="img/Lorenz.png" width=469>
 </p>
 
 ## About
@@ -171,8 +171,9 @@ output to a CSV file, and plots the result.
 
 | Test | Script | Executable | Output | Plot |
 |---|---|---|---|---|
-| Scalar ODE | `plot_scalar.py` | `build/test/scalar/test_scalar` | `scalar.csv` | Numerical vs. analytical solution `y(t) = 0.1 · exp(1 − cos t)`, plus the absolute error |
-| Lorenz system | `plot_lorenz.py` | `build/test/lorenz/test_lorenz` | `lorenz.csv` | 3D trajectory of the Lorenz attractor |
+| Scalar ODE | `plot.py` | `build/test/scalar/test_scalar` | `scalar.csv` | Numerical vs. analytical solution `y(t) = 0.1 · exp(1 − cos t)`, plus the absolute error |
+| Lorenz system | `plot.py` | `build/test/lorenz/test_lorenz` | `lorenz.csv` | 3D trajectory of the Lorenz attractor |
+| Pendulum | `plot.py` | `build/test/pendulum/test_pendulum` |  `pendulum.csv` | Pendulum equation
 
 ### Prerequisites
 
