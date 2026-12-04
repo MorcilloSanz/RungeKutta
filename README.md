@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="img/Lorenz.png" width=469>
+  <img src="img/lorenz.png" width=469>
 </p>
 
 ## About
